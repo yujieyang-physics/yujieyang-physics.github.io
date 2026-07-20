@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Personal academic website of Yujie Yang, an Engineering Physics student at the University of Michigan working on experimental two-dimensional quantum materials."
+  >
+
+  <title>Yujie Yang | Experimental 2D Quantum Materials</title>
+
+  <style>
+    :root {
+      --background: #ffffff;
+      --secondary-background: #f5f7fa;
+      --text: #20252b;
+      --secondary-text: #5d6670;
+      --accent: #315b7d;
+      --accent-dark: #213f59;
+      --border: #dfe5ea;
+      --maximum-width: 1050px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-container {
+      width: min(92%, var(--maximum-width));
+      min-height: 64px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .nav-name {
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: var(--secondary-text);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .hero {
+      background:
+        linear-gradient(
+          135deg,
+          #f7f9fb 0%,
+          #eef3f7 100%
+        );
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-container {
+      width: min(92%, var(--maximum-width));
+      min-height: 570px;
+      margin: 0 auto;
+      padding: 80px 0;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      align-items: center;
+      gap: 58px;
+    }
+
+    .photo-wrap {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      overflow: hidden;
+      border: 5px solid white;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 12px 34px rgba(20, 40, 60, 0.17);
+    }
+
+    .photo-wrap img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .initials {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 62px;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(38px, 6vw, 58px);
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+    }
+
+    .position {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .affiliation {
+      margin: 0 0 22px;
+      color: var(--secondary-text);
+      font-size: 18px;
+    }
+
+    .research-line {
+      max-width: 700px;
+      margin: 0 0 28px;
+      font-size: 20px;
+      line-height: 1.55;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 10px 18px;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .button-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .button-primary:hover {
+      background: var(--accent-dark);
+      text-decoration: none;
+    }
+
+    .button-secondary {
+      background: white;
+      color: var(--accent);
+    }
+
+    .button-secondary:hover {
+      background: var(--secondary-background);
+      text-decoration: none;
+    }
+
+    main {
+      width: min(92%, var(--maximum-width));
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 75px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 60px;
+    }
+
+    section:last-child {
+      border-bottom: none;
+    }
+
+    h2 {
+      margin: 0 0 28px;
+      font-size: 33px;
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 21px;
+      line-height: 1.35;
+    }
+
+    p {
+      margin-top: 0;
+    }
+
+    .about-text {
+      max-width: 850px;
+      font-size: 18px;
+    }
+
+    .research-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .card {
+      padding: 27px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      box-shadow: 0 4px 16px rgba(30, 50, 70, 0.05);
+    }
+
+    .card-label {
+      display: inline-block;
+      margin-bottom: 11px;
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: #e8f0f6;
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .contribution {
+      margin-top: 15px;
+      padding-left: 15px;
+      border-left: 3px solid var(--accent);
+      color: var(--secondary-text);
+    }
+
+    .publication {
+      margin-bottom: 26px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .publication:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .publication-title {
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .publication-authors,
+    .publication-journal {
+      margin-bottom: 5px;
+      color: var(--secondary-text);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .skills-grid ul {
+      margin-bottom: 0;
+      padding-left: 20px;
+    }
+
+    .contact-box {
+      padding: 32px;
+      border-radius: 10px;
+      background: var(--secondary-background);
+    }
+
+    footer {
+      padding: 32px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--secondary-text);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .nav-container {
+        padding: 12px 0;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .hero-container {
+        padding: 60px 0;
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 34px;
+      }
+
+      .photo-wrap {
+        margin: 0 auto;
+      }
+
+      .research-line {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .button-group {
+        justify-content: center;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 58px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-container">
+      <a class="nav-name" href="#home">
+        Yujie Yang
+      </a>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="hero-container">
+
+      <div class="photo-wrap">
+        <div class="initials">YY</div>
+
+        <img
+          src="headshot.jpg"
+          alt="Portrait of Yujie Yang"
+          onerror="this.style.display='none';"
+        >
+      </div>
+
+      <div>
+        <h1>Yujie Yang</h1>
+
+        <p class="position">
+          Engineering Physics Student
+        </p>
+
+        <p class="affiliation">
+          University of Michigan, Ann Arbor
+        </p>
+
+        <p class="research-line">
+          Experimental two-dimensional quantum materials,
+          van der Waals heterostructures, excitons,
+          magnetism, moiré systems, and time-resolved
+          optical spectroscopy.
+        </p>
+
+        <div class="button-group">
+          <a
+            class="button button-primary"
+            href="Yujie_Yang_CV.pdf"
+            target="_blank"
+          >
+            View CV
+          </a>
+
+          <a
+            class="button button-secondary"
+            href="mailto:jkjkyang@umich.edu"
+          >
+            Email
+          </a>
+
+          <a
+            class="button button-secondary"
+            href="https://github.com/yujieyang."
+            target="_blank"
+          >
+            GitHub
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section id="about">
+      <h2>About Me</h2>
+
+      <div class="about-text">
+        <p>
+          I am an Engineering Physics student at the
+          University of Michigan working in Professor Hui
+          Deng's research group. My research focuses on the
+          fabrication and optical characterization of
+          two-dimensional van der Waals materials and
+          heterostructures.
+        </p>
+
+        <p>
+          I am particularly interested in how excitons,
+          magnetism, lattice structure, and light interact
+          in low-dimensional quantum materials. Through my
+          work on CrSBr and related systems, I have developed
+          experience in deterministic device assembly,
+          low-temperature optical spectroscopy,
+          magneto-optical measurements, and time-resolved
+          pump-probe experiments.
+        </p>
+
+        <p>
+          My long-term goal is to pursue experimental
+          condensed matter physics research involving
+          two-dimensional quantum materials,
+          light-matter interactions, and emergent
+          many-body phenomena.
+        </p>
+      </div>
+    </section>
+
+    <section id="research">
+      <h2>Research</h2>
+
+      <div class="research-grid">
+
+        <article class="card">
+          <span class="card-label">Published Research</span>
+
+          <h3>
+            Twist Engineering of Excitonic and Optical
+            Properties in CrSBr
+          </h3>
+
+          <p>
+            This project investigates how the relative
+            twist between two anisotropic CrSBr monolayers
+            modifies magnetic moment, dielectric anisotropy,
+            exciton energy, and linear dichroism.
+          </p>
+
+          <p>
+            The results show that twist angle provides a
+            continuous control parameter for the excitonic
+            and optical properties of an anisotropic
+            two-dimensional magnetic semiconductor.
+          </p>
+
+          <p class="contribution">
+            <strong>My contribution:</strong>
+            fabrication of monolayer and twisted CrSBr
+            structures, including exfoliation, flake
+            identification, alignment, and deterministic
+            transfer.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-label">Collaborative Research</span>
+
+          <h3>
+            Moiré Excitons and Magnetic Textures in
+            Twisted CrSBr
+          </h3>
+
+          <p>
+            Small-angle twisted CrSBr creates moiré
+            superlattices in which local excitonic
+            properties are correlated with spatially
+            varying magnetic order.
+          </p>
+
+          <p>
+            This work studies how magnetic domains and
+            non-collinear spin textures appear in
+            magneto-optical spectra and evolve under an
+            applied magnetic field.
+          </p>
+
+          <p class="contribution">
+            <strong>My contribution:</strong>
+            fabrication of CrSBr twisted-bilayer devices
+            used in the collaborative experimental study.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-label">Ongoing Research</span>
+
+          <h3>
+            Exciton-Selective Readout of Coherent Magnons
+          </h3>
+
+          <p>
+            I am investigating how exciton localization
+            affects optical sensitivity to coherent
+            magnetic dynamics in CrSBr.
+          </p>
+
+          <p>
+            By comparing two excitonic branches with
+            different degrees of localization, I aim to
+            determine whether they detect the same coherent
+            magnetic mode with different amplitudes,
+            phases, spectral responses, or readout
+            efficiencies.
+          </p>
+
+          <p class="contribution">
+            <strong>Methods:</strong>
+            low-temperature differential reflectance,
+            magnetic-field-dependent spectroscopy,
+            time-resolved pump-probe measurements,
+            and numerical signal analysis.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="publications">
+      <h2>Selected Publications</h2>
+
+      <div class="publication">
+        <div class="publication-title">
+          Twist Engineering of Anisotropic Excitonic and
+          Optical Properties of a Two-Dimensional Magnetic
+          Semiconductor
+        </div>
+
+        <div class="publication-authors">
+          Qiuyang Li, Xiaohan Wan, Senlei Li, Adam Afrey,
+          Wyatt Alpers, <strong>Yujie Yang</strong>, et al.
+        </div>
+
+        <div class="publication-journal">
+          Physical Review Letters, 2025
+        </div>
+
+        <!-- Replace # with the DOI or paper webpage -->
+        <a href="#" target="_blank">
+          Paper
+        </a>
+      </div>
+
+      <div class="publication">
+        <div class="publication-title">
+          Evidence of Correlated Moiré Excitons and Moiré
+          Magnetisms in a Two-Dimensional Magnetic
+          Semiconductor
+        </div>
+
+        <div class="publication-authors">
+          Qiuyang Li, Anton Shubnic, Nishkarsh Agarwal,
+          Adam Afrey, Wenhao Liu, et al.,
+          <strong>Yujie Yang</strong>
+        </div>
+
+        <div class="publication-journal">
+          Research manuscript
+        </div>
+
+        <!-- Add a link only when a public version is available -->
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Experimental and Technical Skills</h2>
+
+      <div class="skills-grid">
+
+        <div class="card">
+          <h3>Device Fabrication</h3>
+
+          <ul>
+            <li>Mechanical exfoliation of 2D materials</li>
+            <li>Optical identification of thin flakes</li>
+            <li>Deterministic dry transfer</li>
+            <li>Twist-angle alignment</li>
+            <li>hBN encapsulation</li>
+            <li>Glovebox operation</li>
+            <li>Atomic force microscopy</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Optical Measurements</h3>
+
+          <ul>
+            <li>Reflection-contrast spectroscopy</li>
+            <li>Photoluminescence spectroscopy</li>
+            <li>Polarization-resolved measurements</li>
+            <li>Low-temperature magneto-optics</li>
+            <li>Time-resolved pump-probe spectroscopy</li>
+            <li>Optical alignment and troubleshooting</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Materials</h3>
+
+          <ul>
+            <li>CrSBr</li>
+            <li>hBN</li>
+            <li>MoSe₂ and WSe₂</li>
+            <li>Graphene and graphite</li>
+            <li>van der Waals heterostructures</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Programming and Analysis</h3>
+
+          <ul>
+            <li>MATLAB</li>
+            <li>Python</li>
+            <li>C++</li>
+            <li>Java</li>
+            <li>Spectral data processing</li>
+            <li>FFT and time-domain analysis</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+
+      <div class="contact-box">
+        <p>
+          I am interested in experimental research involving
+          two-dimensional quantum materials, excitons,
+          magnetism, moiré physics, and light-matter
+          interactions.
+        </p>
+
+        <p>
+          <strong>Email:</strong>
+          <a href="mailto:jkjkyang@umich.edu">
+            jkjkyang@umich.edu
+          </a>
+        </p>
+
+        <p>
+          <strong>GitHub:</strong>
+          <a
+            href="https://github.com/yujieyang"
+            target="_blank"
+          >
+            github.com/yujieyang
+          </a>
+        </p>
+
+        <p>
+          <strong>Affiliation:</strong>
+          Department of Physics, University of Michigan,
+          Ann Arbor
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Yujie Yang. Hosted with GitHub Pages.
+  </footer>
+
+</body>
+</html>
