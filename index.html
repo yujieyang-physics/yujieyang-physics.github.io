@@ -161,6 +161,15 @@ h2{font-size:clamp(1.95rem,2.65vw,2.5rem);letter-spacing:-.045em}
 .sep{color:#506983;margin:0 4px}
 .award{padding:3px 9px;background:#e8be5b0f;border:1px solid #e8be5b49;border-radius:5px;color:#f1cf85;margin-left:7px;font-size:.8rem;line-height:1.32}
 .citation h3{margin:.55rem 0;font-family:var(--display);font-size:clamp(1.19rem,1.52vw,1.4rem);letter-spacing:-.017em;line-height:1.42;text-wrap:pretty}
+.authors{max-width:88ch;color:var(--body);font-size:.94rem;line-height:1.73;text-wrap:pretty}
+.authors strong{font-weight:700;color:var(--ink)}
+.posters{margin-top:clamp(40px,4.5vw,64px)}
+.posters .section-heading{margin-bottom:23px;gap:20px}
+.posters h2{font-size:clamp(1.38rem,1.8vw,1.62rem);letter-spacing:-.03em}
+.poster-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5vw,76px)}
+.poster-list h3{margin-top:7px;font:700 clamp(1.04rem,1.31vw,1.18rem)/1.48 var(--display);letter-spacing:-.012em;text-wrap:balance}
+.poster-list .venue{display:block;text-wrap:pretty}
+@media(max-width:960px){.poster-list{grid-template-columns:1fr;gap:25px}.poster-list h3{text-wrap:pretty}}
 .paper-actions{align-self:center;justify-content:flex-end;gap:9px}
 .paper-actions a{padding:6px 12px}
 .bio{display:grid;grid-template-columns:26% 1fr;gap:8%;padding:10px 5% 0 0}
@@ -173,7 +182,7 @@ h2{font-size:clamp(1.95rem,2.65vw,2.5rem);letter-spacing:-.045em}
 .bio-main .personal{color:#e2efff;font:700 clamp(1.32rem,1.8vw,1.6rem)/1.5 var(--display);letter-spacing:-.022em}
 .techniques{margin-top:35px}
 .techniques h3{font-size:1.24rem;margin-bottom:18px}
-.techniques dl div{border-top:1px solid var(--line);display:grid;grid-template-columns:24% 1fr;gap:16px;padding:14px 0}
+.techniques dl div{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(7.6rem,24%) minmax(0,1fr);gap:16px;padding:14px 0}
 .techniques dt{color:var(--cyan);font-size:.94rem}
 .techniques dd{color:var(--body)}
 .contact{border-block:1px solid var(--line);background:linear-gradient(112deg,#0b192d,#0e1528);padding:61px 0}
@@ -735,6 +744,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <div class="citation">
     <div class="venue"><span>Physical Review Letters <b>135</b>, 156901</span> <span class="award">Editors’ Suggestion</span></div>
     <h3><a href="https://doi.org/10.1103/zbbr-5mgv" target="_blank" rel="noopener">Twist Engineering of Anisotropic Excitonic and Optical Properties of a Two-Dimensional Magnetic Semiconductor</a></h3>
+    <p class="authors">Q.&nbsp;Li, X.&nbsp;Wan, S.&nbsp;Li, A.&nbsp;Alfrey, W.&nbsp;Liu, Z.&nbsp;Zhai, W.&nbsp;Alpers, <strong>Y.&nbsp;Yang</strong>, I.&nbsp;Wladyszewska, C.&nbsp;W.&nbsp;Beach, L.&nbsp;Zhao, B.&nbsp;Lv, C.&nbsp;R.&nbsp;Du, K.&nbsp;Sun, and H.&nbsp;Deng</p>
    </div>
    <div class="paper-actions"><a href="https://doi.org/10.1103/zbbr-5mgv" target="_blank" rel="noopener">Journal</a><a href="https://arxiv.org/abs/2505.00123" target="_blank" rel="noopener">arXiv</a></div>
   </article>
@@ -743,10 +753,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <div class="citation">
     <div class="venue">Preprint <span class="sep">/</span> Under review</div>
     <h3><a href="https://arxiv.org/abs/2512.20507" target="_blank" rel="noopener">Magneto-Moiré Excitons in Twisted Bilayer CrSBr</a></h3>
+    <p class="authors">Q.&nbsp;Li, A.&nbsp;Shubnic, N.&nbsp;Agarwal, A.&nbsp;Alfrey, W.&nbsp;Liu, Z.&nbsp;Zhai, I.&nbsp;Lobanov, V.&nbsp;Uzdin, S.&nbsp;Li, <strong>Y.&nbsp;Yang</strong>, W.&nbsp;Alpers, K.&nbsp;Sun, L.&nbsp;Zhao, C.&nbsp;R.&nbsp;Du, B.&nbsp;Lv, R.&nbsp;Hovden, I.&nbsp;A.&nbsp;Shelykh, and H.&nbsp;Deng</p>
    </div>
    <div class="paper-actions"><a href="https://arxiv.org/abs/2512.20507" target="_blank" rel="noopener">arXiv</a><a href="https://arxiv.org/pdf/2512.20507" target="_blank" rel="noopener">PDF</a></div>
   </article>
  </div>
+ <section class="posters" aria-labelledby="poster-heading">
+  <div class="section-heading"><h2 id="poster-heading">Poster presentations</h2><span></span></div>
+  <div class="poster-list">
+   <article>
+    <p class="venue">APS DLS Symposium on Undergraduate Research</p>
+    <h3>Toward Branch-Resolved Optical Readout of Magnetic Dynamics in CrSBr</h3>
+   </article>
+   <article>
+    <p class="venue">University of Michigan UROP Spring Symposium</p>
+    <h3>Light–Matter Interactions in a Semiconducting 2D van der Waals Magnet</h3>
+   </article>
+  </div>
+ </section>
 </section>
 <section id="about" class="wrap content-block about-block">
  <div class="section-heading"><h2>About me</h2><span></span></div>
@@ -761,11 +785,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <p>I joined Professor Hui Deng’s group at the University of Michigan in 2023. My interests span magnetism in layered materials, light–matter interactions and experimental optics.</p>
     <p>As a peer mentor in the Deng Lab, I’ve helped at least ten new researchers get started with two-dimensional materials. I’ve also worked with students on experiments and data analysis as a Physics 261 lab assistant.</p>
     <div class="techniques">
-     <h3>Experimental techniques</h3>
+     <h3>Research skills</h3>
      <dl>
-       <div><dt>Fabrication</dt><dd>Two-dimensional materials, heterostructure assembly and microscopy</dd></div>
-       <div><dt>Optics</dt><dd>Optical spectroscopy, magneto-optics and ultrafast optics</dd></div>
-       <div><dt>Analysis</dt><dd>Python, MATLAB, C++, Java, spectral fitting and Fourier analysis</dd></div>
+       <div><dt>2D materials</dt><dd>Mechanical exfoliation, glovebox operation, polymer-assisted transfer and twist-angle alignment</dd></div>
+       <div><dt>Microscopy</dt><dd>Optical microscopy and atomic force microscopy (AFM)</dd></div>
+       <div><dt>Optics</dt><dd>Beam alignment, interferometry and crystal-axis determination by second-harmonic generation (SHG)</dd></div>
+       <div><dt>Spectroscopy</dt><dd>Photoluminescence, reflection contrast, magneto-optics and ultrafast pump–probe spectroscopy</dd></div>
+       <div><dt>Data analysis</dt><dd>Spectral fitting and Fourier analysis</dd></div>
+       <div><dt>Programming</dt><dd>Python, MATLAB, C++ and Java</dd></div>
      </dl>
     </div>
   </div>
